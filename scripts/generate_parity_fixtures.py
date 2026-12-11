@@ -244,6 +244,19 @@ def _grid_cases(year: int) -> list[dict[str, Any]]:
                 },
             }
         )
+        cases.append(
+            {
+                "name": f"grid/rental-no-standard-deduction/{amount}",
+                "payload": {
+                    "year": year,
+                    "rental": {
+                        "gross_income": amount,
+                        "deductible_expenses": 0.0,
+                        "standard_deduction": False,
+                    },
+                },
+            }
+        )
 
     return cases
 
@@ -322,6 +335,10 @@ def _random_cases(year: int, count: int, rng: random.Random) -> list[dict[str, A
                 "gross_income": _random_amount(rng, 50_000),
                 "deductible_expenses": _random_amount(rng, 8_000),
             }
+            # Derived from the amount so the random stream, and every other
+            # case, stays as it was.
+            if int(payload["rental"]["gross_income"]) % 3 == 0:
+                payload["rental"]["standard_deduction"] = False
         if rng.random() < 0.25:
             payload["investment"] = {
                 category: _random_amount(rng, 20_000)

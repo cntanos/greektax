@@ -211,6 +211,9 @@ class RentalInput(BaseModel):
 
     gross_income: float = Field(default=0.0, ge=0)
     deductible_expenses: float = Field(default=0.0, ge=0)
+    # Article 39 par. 3(a) ΚΦΕ 5% deduction; false when it is lost, for
+    # example rent not paid through a bank from tax year 2026.
+    standard_deduction: bool = True
 
 
 class AgriculturalIncomeInput(BaseModel):

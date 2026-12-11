@@ -11,9 +11,34 @@ function sumDetailFields(detail, fields, toFiniteNumber) {
   }, 0);
 }
 
+/**
+ * Amount of a tax that is not tied to any income (ENFIA, luxury living tax).
+ * It is paid out of net income, so it is not a source of income itself.
+ */
+export function computeObligationAmount(detail, toFiniteNumber) {
+  if (
+    !detail ||
+    typeof detail.category !== "string" ||
+    !DISTRIBUTION_TAX_CATEGORIES.has(detail.category)
+  ) {
+    return 0;
+  }
+  const candidate =
+    detail.total_tax !== undefined && detail.total_tax !== null
+      ? detail.total_tax
+      : detail.tax;
+  return Math.max(toFiniteNumber(candidate), 0);
+}
+
 export function computeDistributionForDetail(detail, toFiniteNumber) {
   const empty = { net_income: 0, taxes: 0, insurance: 0, expenses: 0, gross: 0 };
   if (!detail) {
+    return empty;
+  }
+  if (
+    typeof detail.category === "string" &&
+    DISTRIBUTION_TAX_CATEGORIES.has(detail.category)
+  ) {
     return empty;
   }
 
@@ -93,8 +118,18 @@ export function computeDistributionTotals(details, options = {}) {
   };
   const entries = Array.isArray(details) ? details : [];
   let grossTotal = 0;
+  let obligationsTotal = 0;
 
   entries.forEach((detail) => {
+    const obligation = computeObligationAmount(detail, toFiniteNumber);
+    if (obligation > 0) {
+      obligationsTotal += obligation;
+      const label = resolveLabel(detail);
+      const taxesBreakdown = breakdownMaps.taxes;
+      taxesBreakdown.set(label, (taxesBreakdown.get(label) || 0) + obligation);
+      return;
+    }
+
     const breakdown = computeDistributionForDetail(detail, toFiniteNumber);
 
     grossTotal += breakdown.gross;
@@ -125,6 +160,14 @@ export function computeDistributionTotals(details, options = {}) {
       categoryBreakdown.set(label, existingValue + safeValue);
     });
   });
+
+  // Taxes such as ENFIA are paid out of net income: move them from the net
+  // slice to the taxes slice so the slices still add up to gross income.
+  if (obligationsTotal > 0) {
+    const transferable = Math.min(obligationsTotal, totals.net_income);
+    totals.net_income -= transferable;
+    totals.taxes += transferable;
+  }
 
   const breakdowns = Object.fromEntries(
     Object.entries(breakdownMaps).map(([key, valueMap]) => {

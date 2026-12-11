@@ -291,6 +291,15 @@ class RentalConfig:
     """Configuration for rental income."""
 
     brackets: Sequence[ProgressiveTaxBracket]
+    # Article 39 par. 3(a) ΚΦΕ: flat share of gross rent deducted for repairs
+    # and maintenance in place of actual expenses.
+    standard_deduction_rate: float = 0.0
+
+    def __post_init__(self) -> None:
+        if self.standard_deduction_rate < 0 or self.standard_deduction_rate >= 1:
+            raise ConfigurationError(
+                "Rental standard_deduction_rate must be between 0 and 1"
+            )
 
 
 @dataclass(frozen=True)
@@ -1108,10 +1117,19 @@ def _parse_rental_config(year: int, raw: Mapping[str, Any]) -> RentalConfig:
     if not isinstance(brackets_raw, Iterable):
         raise ConfigurationError("Rental configuration must include 'tax_brackets'")
 
+    rate_raw = raw.get("standard_deduction_rate", 0.0)
+    try:
+        standard_deduction_rate = float(rate_raw)
+    except (TypeError, ValueError) as error:
+        raise ConfigurationError(
+            "Rental standard_deduction_rate must be a number"
+        ) from error
+
     return RentalConfig(
         brackets=_parse_progressive_brackets(
             brackets_raw, year=year, context="rental.tax_brackets"
-        )
+        ),
+        standard_deduction_rate=standard_deduction_rate,
     )
 
 

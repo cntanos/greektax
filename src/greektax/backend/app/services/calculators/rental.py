@@ -23,6 +23,7 @@ def calculate_rental(
 
     gross = payload.rental_gross_income
     expenses = payload.rental_deductible_expenses
+    standard_deduction = payload.rental_standard_deduction
     taxable = payload.rental_taxable_income
     tax = calculate_progressive_tax(taxable, config.brackets)
     net_income = gross - expenses - tax
@@ -31,6 +32,7 @@ def calculate_rental(
         "category": "rental",
         "label": translator("details.rental"),
         "gross_income": round_currency(gross),
+        "standard_deduction": round_currency(standard_deduction),
         "deductible_expenses": round_currency(expenses),
         "taxable_income": round_currency(taxable),
         "tax": round_currency(tax),

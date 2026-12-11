@@ -180,7 +180,10 @@ def _engine_year(config: YearConfiguration) -> dict[str, Any]:
                 ),
             },
         },
-        "rental": {"brackets": _engine_brackets(config.rental.brackets)},
+        "rental": {
+            "brackets": _engine_brackets(config.rental.brackets),
+            "standard_deduction_rate": config.rental.standard_deduction_rate,
+        },
         # A list keeps the YAML order, which decides the order of investment items.
         "investment": {"rates": [[key, rate] for key, rate in config.investment.rates.items()]},
         "deductions": {

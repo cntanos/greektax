@@ -396,7 +396,11 @@ const FreelanceInput = {
 
 const simpleModel = (name, fields) => ({ name, fields });
 
-const RentalInput = simpleModel("RentalInput", { gross_income: amount, deductible_expenses: amount });
+const RentalInput = simpleModel("RentalInput", {
+  gross_income: amount,
+  deductible_expenses: amount,
+  standard_deduction: { type: "bool", default: true },
+});
 const AgriculturalIncomeInput = simpleModel("AgriculturalIncomeInput", {
   gross_revenue: amount,
   deductible_expenses: amount,

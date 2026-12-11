@@ -107,8 +107,13 @@ export class CalculationInput {
     );
   }
 
+  get rental_standard_deduction() {
+    return this.rental_gross_income * this.rental_standard_deduction_rate;
+  }
+
   get rental_taxable_income() {
-    const taxable = this.rental_gross_income - this.rental_deductible_expenses;
+    const taxable =
+      this.rental_gross_income - this.rental_standard_deduction - this.rental_deductible_expenses;
     return taxable > 0 ? taxable : 0;
   }
 
@@ -307,6 +312,9 @@ export function normalisePayload(request, config) {
     freelance_newly_self_employed: freelance.newly_self_employed,
     rental_gross_income: request.rental.gross_income,
     rental_deductible_expenses: request.rental.deductible_expenses,
+    rental_standard_deduction_rate: request.rental.standard_deduction
+      ? config.rental.standard_deduction_rate
+      : 0,
     investment_amounts: investmentAmounts,
     enfia_due: request.obligations.enfia,
     luxury_due: request.obligations.luxury,

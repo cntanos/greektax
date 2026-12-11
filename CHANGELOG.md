@@ -8,11 +8,19 @@
 
 ### Fixes
 
+- The "tax already withheld" box has its own section and is visible without salary income, so freelancers and investors can enter tax withheld on invoices, interest and dividends. Its label no longer says PAYE only.
+- The income chart no longer treats ENFIA and the luxury living tax as income: they flow out of net income. Gross and net in the chart were overstated by the amount of those taxes.
+- The freelance card labels profit after expenses as such instead of "Gross income", and no longer lists EFKA twice when only one contribution type applies.
+- The rental expenses hint no longer asks for repair and maintenance receipts, which the 5% deduction replaces.
+
 - "Remember my entries" restores the saved entries after a reload again. At start-up the empty form was saved over them before they could be restored.
 
 ### Calculation corrections
 
 Sources for each rule are in [`docs/reference/tax_rules_2025_2026.md`](docs/reference/tax_rules_2025_2026.md).
+
+- Rental income gets the 5% repairs and maintenance deduction (Art. 39 par. 3(a) ΚΦΕ) in every year. Example: rent 4,800 in 2026, tax 684 instead of 720. A new box switches it off for rent not paid through a bank, which loses it from tax year 2026.
+- ENFIA is left out of the balance due, which is income tax less tax already withheld; it still counts in total taxes.
 
 - In 2026 the 20,000-30,000 rate keeps falling by 2 points for each child above four (Art. 15(1)(δε) ΚΦΕ): 12% with 7 children down to 0% with 13. It used to stay at 14% from six children on.
 - Professional farmers pay 0% on the first 20,000 of agricultural profit from tax year 2026 (Article 4 of Law 5355/2026). Example: no children, 30,000 of profit, tax 2,183 instead of 5,083.

@@ -43,12 +43,12 @@
     "forms.obligations.luxury_allowance.threshold.statement": "AADE assessment statement",
     "forms.obligations.luxury_allowance.threshold.statement_note": "Refer to the official tax statement for the payable amount each year.",
     "forms.obligations.luxury_hint": "Manual input for assets subject to luxury tax.",
-    "forms.rental.deductible_expenses": "Deductible rental expenses",
-    "forms.rental.deductible_expenses_allowance.description": "Document your eligible maintenance, insurance, and service expenses for deduction.",
+    "forms.rental.deductible_expenses": "Other deductible rental amounts",
+    "forms.rental.deductible_expenses_allowance.description": "5% of gross rent is deducted automatically for repairs and maintenance (Article 39 ΚΦΕ).",
     "forms.rental.deductible_expenses_allowance.label": "Rental expense allowance",
-    "forms.rental.deductible_expenses_allowance.threshold.documented": "Documented expenses with official receipts",
-    "forms.rental.deductible_expenses_allowance.threshold.documented_note": "Retain invoices for repairs, insurance premiums, and common charges to justify deductions.",
-    "forms.rental.deductible_expenses_hint": "Maintenance, insurance, and other allowable costs backed by receipts—retain documentation for audits.",
+    "forms.rental.deductible_expenses_allowance.threshold.documented": "Other amounts allowed by law",
+    "forms.rental.deductible_expenses_allowance.threshold.documented_note": "Keep supporting documents for any amount you enter.",
+    "forms.rental.deductible_expenses_hint": "Repairs and maintenance are covered by the automatic 5% deduction; enter only other amounts the law allows.",
     "summary.average_monthly_tax": "Average tax per month",
     "summary.balance_due": "Net tax due",
     "summary.deductions_applied": "Deductions applied",
@@ -86,7 +86,8 @@
         "obligations": "Other taxes",
         "other": "Other income",
         "rental": "Rental income",
-        "year_household": "Year and household"
+        "year_household": "Year and household",
+        "withholding": "Tax already paid"
       },
       "subheadings": {
         "demographics": "Demographic details",
@@ -117,6 +118,8 @@
       "net_income": "Net impact",
       "net_income_per_payment": "Net per payment",
       "payments_per_year": "Payments per year",
+      "profit_after_expenses": "Profit after expenses",
+      "standard_deduction": "5% repairs and maintenance deduction",
       "tax": "Tax",
       "tax_before_credits": "Tax before credits",
       "taxable_income": "Taxable income",
@@ -146,7 +149,7 @@
       "employment-mode-monthly": "Per pay period (month)",
       "employment-monthly-income": "Gross salary per payment (€)",
       "employment-payments": "Salary payments per year",
-      "employment-withholding": "Tax already withheld (PAYE) (€)",
+      "employment-withholding": "Income tax already withheld (€)",
       "employment-residency-transfer": "Article 5Γ applies to this salary (tax residency transfer)",
       "freelance-residency-transfer": "Article 5Γ applies to this activity (tax residency transfer)",
       "enfia-due": "ENFIA amount (€)",
@@ -192,7 +195,7 @@
       "pension-mode-monthly": "Enter gross amount per payment",
       "pension-monthly-income": "Monthly gross pension (€)",
       "pension-payments": "Pension payments per year",
-      "rental-expenses": "Rental deductible expenses (€)",
+      "rental-expenses": "Other deductible amounts (€)",
       "rental-income": "Rental gross income (€)",
       "toggle-agricultural": "Agricultural income",
       "toggle-deductions": "Deductions",
@@ -204,7 +207,8 @@
       "toggle-other": "Other income",
       "toggle-rental": "Rental income",
       "trade-fee-toggle": "Business activity fee",
-      "year-select": "Tax year"
+      "year-select": "Tax year",
+      "rental-standard-deduction": "Deduct 5% for repairs and maintenance"
     },
     "forms": {
       "freelance": {
@@ -245,7 +249,7 @@
       "employment-scope": "(for wages and salaries only)",
       "pension-scope": "(for retirement pensions)",
       "pension-section-intro": "If you receive a pension, fill in the fields below; otherwise leave them blank.",
-      "employment-withholding": "Enter PAYE income tax already withheld on your payslips to reduce the balance due.",
+      "employment-withholding": "Add up the income tax already withheld for this year: on payslips and pensions, the 20% withheld on freelance invoices, and tax withheld at source on interest or dividends. It offsets the balance due. ENFIA is not included in the balance.",
       "employment-residency-transfer": "Tick if AADE has admitted you to Article 5Γ for salaried work: half of the taxable salary is exempt for seven tax years.",
       "freelance-residency-transfer": "Tick if AADE has admitted you to Article 5Γ for your business activity: half of the taxable profit is exempt for seven tax years.",
       "income-toggle-intro": "Enable each category you need—income, deductions, or other adjustments—to reveal its fields.",
@@ -273,7 +277,9 @@
       "pension-income-gross": "Use the gross field when you know the annual pension before deductions.",
       "pension-monthly-income": "Enter the gross amount per pension payment. The calculator multiplies it by the payments per year you selected.",
       "pension-gross-note": "Net-to-gross pension conversion isn't supported. Please enter gross amounts only.",
-      "year-partial-note": "If you didn't earn income for the full year, enter what you earned; the annual tax credit still applies in full."
+      "year-partial-note": "If you didn't earn income for the full year, enter what you earned; the annual tax credit still applies in full.",
+      "rental-expenses": "Leave at 0 for repairs and maintenance: the 5% deduction below covers them.",
+      "rental-standard-deduction": "Article 39 ΚΦΕ deducts 5% of gross rent. From tax year 2026 the deduction is lost if the rent is not paid through a bank: untick it in that case."
     },
     "links": {},
     "distribution": {

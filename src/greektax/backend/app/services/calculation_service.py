@@ -224,6 +224,9 @@ def _normalise_payload(
     rental_input = request.rental
     rental_gross = rental_input.gross_income
     rental_expenses = rental_input.deductible_expenses
+    rental_standard_deduction_rate = (
+        config.rental.standard_deduction_rate if rental_input.standard_deduction else 0.0
+    )
 
     investment_amounts = MappingProxyType(dict(request.investment))
 
@@ -306,6 +309,7 @@ def _normalise_payload(
         freelance_newly_self_employed=newly_self_employed,
         rental_gross_income=rental_gross,
         rental_deductible_expenses=rental_expenses,
+        rental_standard_deduction_rate=rental_standard_deduction_rate,
         investment_amounts=investment_amounts,
         enfia_due=enfia_due,
         luxury_due=luxury_due,
@@ -472,7 +476,11 @@ def calculate_tax(
         summary["withholding_tax"] = round_currency(withholding_tax)
         summary["labels"]["withholding_tax"] = translator("summary.withholding_tax")
 
-        balance_due = tax_total - withholding_tax
+        # ENFIA is assessed separately, not on the income tax return.
+        enfia_total = (
+            round_currency(normalised.enfia_due) if normalised.has_enfia_obligation else 0.0
+        )
+        balance_due = tax_total - enfia_total - withholding_tax
         is_refund = balance_due < 0
         display_amount = -balance_due if is_refund else balance_due
         summary["balance_due"] = round_currency(display_amount)

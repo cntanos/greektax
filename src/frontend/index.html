@@ -519,32 +519,6 @@
                   calculator multiplies it by the payments per year you selected.
                 </p>
               </div>
-              <div class="form-control">
-                <label
-                  for="employment-withholding"
-                  data-i18n-key="fields.employment-withholding"
-                >
-                  Tax already withheld (PAYE) (€)
-                </label>
-                <input
-                  id="employment-withholding"
-                  name="withholding_tax"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value="0"
-                  aria-describedby="employment-withholding-hint"
-                />
-                <p
-                  id="employment-withholding-hint"
-                  class="form-hint"
-                  data-static-hint="true"
-                  data-i18n-key="hints.employment-withholding"
-                >
-                  Enter PAYE income tax already withheld on payslips to offset the
-                  balance due.
-                </p>
-              </div>
               <div class="form-control form-control--toggle">
                 <label
                   for="employment-residency-transfer"
@@ -1134,7 +1108,7 @@
                   for="rental-expenses"
                   data-i18n-key="fields.rental-expenses"
                 >
-                  Deductible expenses (€)
+                  Other deductible amounts (€)
                 </label>
                 <input
                   id="rental-expenses"
@@ -1143,7 +1117,42 @@
                   min="0"
                   step="0.01"
                   value="0"
+                  aria-describedby="rental-expenses-hint"
                 />
+                <p
+                  id="rental-expenses-hint"
+                  class="form-hint"
+                  data-static-hint="true"
+                  data-i18n-key="hints.rental-expenses"
+                >
+                  Leave at 0 for repairs and maintenance: the 5% deduction
+                  below covers them.
+                </p>
+              </div>
+              <div class="form-control form-control--toggle">
+                <label
+                  for="rental-standard-deduction"
+                  data-i18n-key="fields.rental-standard-deduction"
+                >
+                  Deduct 5% for repairs and maintenance
+                </label>
+                <input
+                  id="rental-standard-deduction"
+                  name="rental.standard_deduction"
+                  type="checkbox"
+                  checked
+                  aria-describedby="rental-standard-deduction-hint"
+                />
+                <p
+                  id="rental-standard-deduction-hint"
+                  class="form-hint"
+                  data-static-hint="true"
+                  data-i18n-key="hints.rental-standard-deduction"
+                >
+                  Article 39 ΚΦΕ deducts 5% of gross rent. From tax year 2026
+                  the deduction is lost if the rent is not paid through a bank:
+                  untick it in that case.
+                </p>
               </div>
             </div>
           </fieldset>
@@ -1240,6 +1249,42 @@
                   step="0.01"
                   value="0"
                 />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset" id="withholding-section">
+            <legend data-i18n-key="calculator.legends.withholding">
+              Tax already paid
+            </legend>
+            <div class="form-grid double">
+              <div class="form-control">
+                <label
+                  for="employment-withholding"
+                  data-i18n-key="fields.employment-withholding"
+                >
+                  Income tax already withheld (€)
+                </label>
+                <input
+                  id="employment-withholding"
+                  name="withholding_tax"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  aria-describedby="employment-withholding-hint"
+                />
+                <p
+                  id="employment-withholding-hint"
+                  class="form-hint"
+                  data-static-hint="true"
+                  data-i18n-key="hints.employment-withholding"
+                >
+                  Add up the income tax already withheld for this year: on
+                  payslips and pensions, the 20% withheld on freelance invoices,
+                  and tax withheld at source on interest or dividends. It offsets
+                  the balance due. ENFIA is not included in the balance.
+                </p>
               </div>
             </div>
           </fieldset>

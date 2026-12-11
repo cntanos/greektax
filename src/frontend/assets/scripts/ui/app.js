@@ -25,6 +25,7 @@ import {
 } from "../config/constants.js";
 import {
   computeDistributionTotals,
+  computeObligationAmount,
   computeDistributionForDetail,
 } from "../charts/distribution.js";
 import { mergeTranslationCatalogues, isPlainObject } from "../i18n/catalog.js";
@@ -386,6 +387,9 @@ bracketSummaryElements.forEach((element) => {
 });
 const rentalIncomeInput = document.getElementById("rental-income");
 const rentalExpensesInput = document.getElementById("rental-expenses");
+const rentalStandardDeductionCheckbox = document.getElementById(
+  "rental-standard-deduction",
+);
 const investmentFieldsContainer = document.getElementById("investment-fields");
 const agriculturalRevenueInput = document.getElementById("agricultural-revenue");
 const agriculturalExpensesInput = document.getElementById("agricultural-expenses");
@@ -3430,6 +3434,9 @@ function buildCalculationPayload() {
       gross_income: readNumber(rentalIncomeInput),
       deductible_expenses: readNumber(rentalExpensesInput),
     };
+    if (rentalStandardDeductionCheckbox && !rentalStandardDeductionCheckbox.checked) {
+      rentalPayload.standard_deduction = false;
+    }
     if (rentalPayload.gross_income > 0 || rentalPayload.deductible_expenses > 0) {
       payload.rental = rentalPayload;
     }
@@ -3646,6 +3653,8 @@ function renderSankey(result) {
     );
   };
 
+  const obligationDetails = [];
+
   details.forEach((detail) => {
     if (!detail) {
       return;
@@ -3653,6 +3662,11 @@ function renderSankey(result) {
 
     const sourceLabel = detail.label || detail.category;
     if (!sourceLabel) {
+      return;
+    }
+
+    if (computeObligationAmount(detail, toFiniteNumber) > 0) {
+      obligationDetails.push(detail);
       return;
     }
 
@@ -3672,6 +3686,19 @@ function renderSankey(result) {
       addLink(sourceIndex, targetIndex, amount, tooltipLabel, key);
     });
   });
+
+  // ENFIA and the luxury living tax are paid out of net income, not earned.
+  if (categoryIndex.has("net_income")) {
+    const netIndex = categoryIndex.get("net_income");
+    const netLabel = nodeLabels[netIndex];
+    obligationDetails.forEach((detail) => {
+      const amount = computeObligationAmount(detail, toFiniteNumber);
+      const label = detail.label || detail.category;
+      const targetIndex = ensureNode(label);
+      const tooltipLabel = `${netLabel} → ${label}: ${formatCurrency(amount)}`;
+      addLink(netIndex, targetIndex, amount, tooltipLabel, "taxes");
+    });
+  }
 
   if (!values.length) {
     if (sankeyEmptyState) {
@@ -4289,6 +4316,7 @@ function renderDetailCard(detail) {
   const dl = document.createElement("dl");
   const fieldOrder = [
     "gross_income",
+    "standard_deduction",
     "deductible_contributions",
     "category_contributions",
     "additional_contributions",
@@ -4308,8 +4336,27 @@ function renderDetailCard(detail) {
     "net_income_per_payment",
     "deductions_applied",
   ];
+  // Freelance gross_income is profit after expenses, not turnover.
+  const grossIncomeLabel =
+    detail.category === "freelance"
+      ? detailLabels.profit_after_expenses || "Profit after expenses"
+      : detailLabels.gross_income || "Gross income";
+  // The contribution parts repeat the total when there is only one part.
+  const contributionParts = [
+    "category_contributions",
+    "additional_contributions",
+    "auxiliary_contributions",
+    "lump_sum_contributions",
+  ].filter((key) => Math.abs(toFiniteNumber(detail[key])) >= 0.005);
+  const hiddenFields = new Set(
+    contributionParts.length === 1 && "deductible_contributions" in detail
+      ? contributionParts
+      : [],
+  );
   const labels = {
-    gross_income: detailLabels.gross_income || "Gross income",
+    gross_income: grossIncomeLabel,
+    standard_deduction:
+      detailLabels.standard_deduction || "5% repairs and maintenance deduction",
     deductible_contributions:
       detailLabels.deductible_contributions || "Mandatory contributions",
     category_contributions:
@@ -4344,7 +4391,7 @@ function renderDetailCard(detail) {
   };
 
   fieldOrder.forEach((key) => {
-    if (!(key in detail)) {
+    if (!(key in detail) || hiddenFields.has(key)) {
       return;
     }
 
