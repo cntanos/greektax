@@ -103,6 +103,7 @@ class CalculationInput(BaseModel):
     freelance_newly_self_employed: bool
     rental_gross_income: float
     rental_deductible_expenses: float
+    rental_standard_deduction_rate: float = 0.0
     investment_amounts: Mapping[str, float]
     enfia_due: float
     luxury_due: float
@@ -271,8 +272,16 @@ class CalculationInput(BaseModel):
         return self.youth_rate_category is not None
 
     @property
+    def rental_standard_deduction(self) -> float:
+        return self.rental_gross_income * self.rental_standard_deduction_rate
+
+    @property
     def rental_taxable_income(self) -> float:
-        taxable = self.rental_gross_income - self.rental_deductible_expenses
+        taxable = (
+            self.rental_gross_income
+            - self.rental_standard_deduction
+            - self.rental_deductible_expenses
+        )
         return taxable if taxable > 0 else 0.0
 
     @property

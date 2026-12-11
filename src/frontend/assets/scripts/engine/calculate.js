@@ -44,12 +44,14 @@ function rentalDetail(input, config, translate) {
   }
   const gross = input.rental_gross_income;
   const expenses = input.rental_deductible_expenses;
+  const standardDeduction = input.rental_standard_deduction;
   const taxable = input.rental_taxable_income;
   const tax = calculateProgressiveTax(taxable, config.rental.brackets);
   return {
     category: "rental",
     label: translate("details.rental"),
     gross_income: roundCurrency(gross),
+    standard_deduction: roundCurrency(standardDeduction),
     deductible_expenses: roundCurrency(expenses),
     taxable_income: roundCurrency(taxable),
     tax: roundCurrency(tax),
@@ -203,7 +205,9 @@ export function calculateTax(payload) {
   if (withholdingTax > 0) {
     summary.withholding_tax = roundCurrency(withholdingTax);
     summary.labels.withholding_tax = translate("summary.withholding_tax");
-    const balanceDue = taxTotal - withholdingTax;
+    // ENFIA is assessed separately, not on the income tax return.
+    const enfiaTotal = input.enfia_due > 0 ? roundCurrency(input.enfia_due) : 0;
+    const balanceDue = taxTotal - enfiaTotal - withholdingTax;
     const isRefund = balanceDue < 0;
     summary.balance_due = roundCurrency(isRefund ? -balanceDue : balanceDue);
     summary.balance_due_is_refund = isRefund;

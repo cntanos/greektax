@@ -1970,14 +1970,15 @@ def test_calculate_tax_with_pension_and_rental_income() -> None:
     # Credit for 2 children = 1,120 reduced by €120 above the threshold -> tax 1,660
     assert pension_detail["total_tax"] == pytest.approx(1_660.0)
 
-    # Rental taxable: 15k - 2k = 13k -> 12k @15% + 1k @35% = 2,150
-    assert rental_detail["taxable_income"] == pytest.approx(13_000.0)
-    assert rental_detail["total_tax"] == pytest.approx(2_150.0)
-    assert rental_detail["net_income"] == pytest.approx(10_850.0)
+    # Rental taxable: 15k - 5% (750) - 2k = 12,250 -> 12k @15% + 250 @35% = 1,887.50
+    assert rental_detail["standard_deduction"] == pytest.approx(750.0)
+    assert rental_detail["taxable_income"] == pytest.approx(12_250.0)
+    assert rental_detail["total_tax"] == pytest.approx(1_887.5)
+    assert rental_detail["net_income"] == pytest.approx(11_112.5)
 
     assert result["summary"]["income_total"] == pytest.approx(33_000.0)
-    assert result["summary"]["taxable_income"] == pytest.approx(31_000.0)
-    assert result["summary"]["tax_total"] == pytest.approx(3_810.0)
+    assert result["summary"]["taxable_income"] == pytest.approx(30_250.0)
+    assert result["summary"]["tax_total"] == pytest.approx(3_547.5)
 
 
 def test_calculate_tax_with_investment_income_breakdown() -> None:
@@ -2145,8 +2146,9 @@ def test_2026_rental_mid_band_cut() -> None:
         detail for detail in result["details"] if detail["category"] == "rental"
     )
 
-    taxable_income = 26_000.0
-    expected_tax = (12_000 * 0.15) + (12_000 * 0.25) + (2_000 * 0.35)
+    # 28,000 less the 5% standard deduction (1,400) and 2,000 of expenses.
+    taxable_income = 24_600.0
+    expected_tax = (12_000 * 0.15) + (12_000 * 0.25) + (600 * 0.35)
 
     assert rental_detail["taxable_income"] == pytest.approx(taxable_income)
     assert rental_detail["total_tax"] == pytest.approx(expected_tax)
@@ -2540,3 +2542,56 @@ def test_calculate_tax_trade_fee_reduction_rules() -> None:
     assert reduced_detail["total_tax"] == pytest.approx(
         no_fee_detail["total_tax"] + expected_difference
     )
+
+
+def test_rental_standard_deduction_is_five_percent_of_gross() -> None:
+    """Article 39 par. 3(a) ΚΦΕ: 5% of gross rent is deducted automatically."""
+
+    result = calculate_tax(build_request({"year": 2026, "rental": {"gross_income": 4_800}}))
+    rental_detail = next(
+        detail for detail in result["details"] if detail["category"] == "rental"
+    )
+
+    assert rental_detail["standard_deduction"] == pytest.approx(240.0)
+    assert rental_detail["taxable_income"] == pytest.approx(4_560.0)
+    assert rental_detail["total_tax"] == pytest.approx(684.0)
+
+
+def test_rental_standard_deduction_can_be_switched_off() -> None:
+    """Rent not paid through a bank loses the 5% deduction from 2026."""
+
+    result = calculate_tax(
+        build_request(
+            {
+                "year": 2026,
+                "rental": {"gross_income": 4_800, "standard_deduction": False},
+            }
+        )
+    )
+    rental_detail = next(
+        detail for detail in result["details"] if detail["category"] == "rental"
+    )
+
+    assert rental_detail["standard_deduction"] == pytest.approx(0.0)
+    assert rental_detail["taxable_income"] == pytest.approx(4_800.0)
+    assert rental_detail["total_tax"] == pytest.approx(720.0)
+
+
+def test_balance_due_excludes_enfia() -> None:
+    """ENFIA is assessed separately, so it does not enter the income tax balance."""
+
+    result = calculate_tax(
+        build_request(
+            {
+                "year": 2026,
+                "rental": {"gross_income": 4_800},
+                "obligations": {"enfia": 1_000},
+                "withholding_tax": 500,
+            }
+        )
+    )
+    summary = result["summary"]
+
+    assert summary["tax_total"] == pytest.approx(1_684.0)
+    assert summary["balance_due"] == pytest.approx(184.0)
+    assert summary["balance_due_is_refund"] is False

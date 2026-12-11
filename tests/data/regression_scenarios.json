@@ -84,9 +84,9 @@
     "expectations": {
       "summary": {
         "income_total": 38100.0,
-        "tax_total": 4805.0,
-        "net_income": 31295.0,
-        "average_monthly_tax": 400.42
+        "tax_total": 4542.5,
+        "net_income": 31557.5,
+        "average_monthly_tax": 378.54
       },
       "details": {
         "pension": {
@@ -101,10 +101,11 @@
         "rental": {
           "gross_income": 15000.0,
           "deductible_expenses": 2000.0,
-          "taxable_income": 13000.0,
-          "tax": 2150.0,
-          "total_tax": 2150.0,
-          "net_income": 10850.0
+          "taxable_income": 12250.0,
+          "tax": 1887.5,
+          "total_tax": 1887.5,
+          "net_income": 11112.5,
+          "standard_deduction": 750.0
         },
         "investment": {
           "gross_income": 5100.0,
@@ -591,9 +592,9 @@
     "expectations": {
       "summary": {
         "income_total": 54000.0,
-        "tax_total": 4861.54,
-        "net_income": 43394.86,
-        "average_monthly_tax": 405.13
+        "tax_total": 4536.54,
+        "net_income": 43719.86,
+        "average_monthly_tax": 378.05
       },
       "details": {
         "employment": {
@@ -611,10 +612,11 @@
         "rental": {
           "gross_income": 26000.0,
           "deductible_expenses": 2000.0,
-          "taxable_income": 24000.0,
-          "tax": 4800.0,
-          "total_tax": 4800.0,
-          "net_income": 19200.0
+          "taxable_income": 22700.0,
+          "tax": 4475.0,
+          "total_tax": 4475.0,
+          "net_income": 19525.0,
+          "standard_deduction": 1300.0
         }
       }
     }

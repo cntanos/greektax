@@ -50,12 +50,12 @@ export const ENGINE_DATA = Object.freeze({
    "forms.obligations.luxury_allowance.threshold.statement": "\u0395\u03ba\u03ba\u03b1\u03b8\u03b1\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u0391\u0391\u0394\u0395",
    "forms.obligations.luxury_allowance.threshold.statement_note": "\u0391\u03bd\u03b1\u03c4\u03c1\u03ad\u03be\u03c4\u03b5 \u03c3\u03c4\u03bf \u03b5\u03c0\u03af\u03c3\u03b7\u03bc\u03bf \u03ad\u03bd\u03c4\u03c5\u03c0\u03bf \u03b3\u03b9\u03b1 \u03c4\u03bf \u03c0\u03bb\u03b7\u03c1\u03c9\u03c4\u03ad\u03bf \u03c0\u03bf\u03c3\u03cc \u03ba\u03ac\u03b8\u03b5 \u03ad\u03c4\u03bf\u03c5\u03c2.",
    "forms.obligations.luxury_hint": "\u03a7\u03b5\u03b9\u03c1\u03bf\u03ba\u03af\u03bd\u03b7\u03c4\u03b7 \u03ba\u03b1\u03c4\u03b1\u03c7\u03ce\u03c1\u03b7\u03c3\u03b7 \u03b3\u03b9\u03b1 \u03c0\u03b5\u03c1\u03b9\u03bf\u03c5\u03c3\u03b9\u03b1\u03ba\u03ac \u03c3\u03c4\u03bf\u03b9\u03c7\u03b5\u03af\u03b1 \u03bc\u03b5 \u03c6\u03cc\u03c1\u03bf \u03c0\u03bf\u03bb\u03c5\u03c4\u03b5\u03bb\u03b5\u03af\u03b1\u03c2.",
-   "forms.rental.deductible_expenses": "\u0395\u03ba\u03c0\u03b9\u03c0\u03c4\u03cc\u03bc\u03b5\u03bd\u03b5\u03c2 \u03b4\u03b1\u03c0\u03ac\u03bd\u03b5\u03c2 \u03b5\u03bd\u03bf\u03b9\u03ba\u03af\u03c9\u03bd",
-   "forms.rental.deductible_expenses_allowance.description": "\u03a3\u03c5\u03b3\u03ba\u03b5\u03bd\u03c4\u03c1\u03ce\u03c3\u03c4\u03b5 \u03c4\u03b1 \u03c0\u03b1\u03c1\u03b1\u03c3\u03c4\u03b1\u03c4\u03b9\u03ba\u03ac \u03c3\u03c5\u03bd\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7\u03c2, \u03b1\u03c3\u03c6\u03ac\u03bb\u03b9\u03c3\u03b7\u03c2 \u03ba\u03b1\u03b9 \u03ba\u03bf\u03b9\u03bd\u03cc\u03c7\u03c1\u03b7\u03c3\u03c4\u03c9\u03bd \u03b3\u03b9\u03b1 \u03bd\u03b1 \u03b1\u03b9\u03c4\u03b9\u03bf\u03bb\u03bf\u03b3\u03ae\u03c3\u03b5\u03c4\u03b5 \u03c4\u03b9\u03c2 \u03b4\u03b1\u03c0\u03ac\u03bd\u03b5\u03c2.",
+   "forms.rental.deductible_expenses": "\u039b\u03bf\u03b9\u03c0\u03ac \u03b5\u03ba\u03c0\u03b9\u03c0\u03c4\u03cc\u03bc\u03b5\u03bd\u03b1 \u03c0\u03bf\u03c3\u03ac \u03b1\u03c0\u03cc \u03b5\u03bd\u03bf\u03af\u03ba\u03b9\u03b1",
+   "forms.rental.deductible_expenses_allowance.description": "\u03a4\u03bf 5% \u03c4\u03bf\u03c5 \u03b1\u03ba\u03b1\u03b8\u03ac\u03c1\u03b9\u03c3\u03c4\u03bf\u03c5 \u03bc\u03b9\u03c3\u03b8\u03ce\u03bc\u03b1\u03c4\u03bf\u03c2 \u03b1\u03c6\u03b1\u03b9\u03c1\u03b5\u03af\u03c4\u03b1\u03b9 \u03b1\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b1 \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2 \u03ba\u03b1\u03b9 \u03c3\u03c5\u03bd\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7 (\u03ac\u03c1\u03b8\u03c1\u03bf 39 \u039a\u03a6\u0395).",
    "forms.rental.deductible_expenses_allowance.label": "\u038c\u03c1\u03b9\u03bf \u03b5\u03ba\u03c0\u03b9\u03c0\u03c4\u03cc\u03bc\u03b5\u03bd\u03c9\u03bd \u03b4\u03b1\u03c0\u03b1\u03bd\u03ce\u03bd",
-   "forms.rental.deductible_expenses_allowance.threshold.documented": "\u03a4\u03b5\u03ba\u03bc\u03b7\u03c1\u03b9\u03c9\u03bc\u03ad\u03bd\u03b5\u03c2 \u03b4\u03b1\u03c0\u03ac\u03bd\u03b5\u03c2 \u03bc\u03b5 \u03bd\u03cc\u03bc\u03b9\u03bc\u03b1 \u03c0\u03b1\u03c1\u03b1\u03c3\u03c4\u03b1\u03c4\u03b9\u03ba\u03ac",
-   "forms.rental.deductible_expenses_allowance.threshold.documented_note": "\u0394\u03b9\u03b1\u03c4\u03b7\u03c1\u03ae\u03c3\u03c4\u03b5 \u03b1\u03c0\u03bf\u03b4\u03b5\u03af\u03be\u03b5\u03b9\u03c2 \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2, \u03b1\u03c3\u03c6\u03ac\u03bb\u03b9\u03c3\u03c4\u03c1\u03b1 \u03ba\u03b1\u03b9 \u03ba\u03bf\u03b9\u03bd\u03cc\u03c7\u03c1\u03b7\u03c3\u03c4\u03b1 \u03ce\u03c3\u03c4\u03b5 \u03bd\u03b1 \u03b5\u03ba\u03c0\u03af\u03c0\u03c4\u03bf\u03c5\u03bd.",
-   "forms.rental.deductible_expenses_hint": "\u03a3\u03c5\u03bd\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7, \u03b1\u03c3\u03c6\u03ac\u03bb\u03b9\u03c3\u03c4\u03c1\u03b1 \u03ba\u03b1\u03b9 \u03bb\u03bf\u03b9\u03c0\u03ad\u03c2 \u03b5\u03c0\u03b9\u03c4\u03c1\u03b5\u03c0\u03cc\u03bc\u03b5\u03bd\u03b5\u03c2 \u03b4\u03b1\u03c0\u03ac\u03bd\u03b5\u03c2 \u03bc\u03b5 \u03c0\u03b1\u03c1\u03b1\u03c3\u03c4\u03b1\u03c4\u03b9\u03ba\u03ac\u00b7 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03ae\u03c3\u03c4\u03b5 \u03c4\u03b7 \u03c3\u03c7\u03b5\u03c4\u03b9\u03ba\u03ae \u03c4\u03b5\u03ba\u03bc\u03b7\u03c1\u03af\u03c9\u03c3\u03b7.",
+   "forms.rental.deductible_expenses_allowance.threshold.documented": "\u0386\u03bb\u03bb\u03b1 \u03c0\u03bf\u03c3\u03ac \u03c0\u03bf\u03c5 \u03c0\u03c1\u03bf\u03b2\u03bb\u03ad\u03c0\u03b5\u03b9 \u03bf \u03bd\u03cc\u03bc\u03bf\u03c2",
+   "forms.rental.deductible_expenses_allowance.threshold.documented_note": "\u039a\u03c1\u03b1\u03c4\u03ae\u03c3\u03c4\u03b5 \u03b4\u03b9\u03ba\u03b1\u03b9\u03bf\u03bb\u03bf\u03b3\u03b7\u03c4\u03b9\u03ba\u03ac \u03b3\u03b9\u03b1 \u03ba\u03ac\u03b8\u03b5 \u03c0\u03bf\u03c3\u03cc \u03c0\u03bf\u03c5 \u03ba\u03b1\u03c4\u03b1\u03c7\u03c9\u03c1\u03b5\u03af\u03c4\u03b5.",
+   "forms.rental.deductible_expenses_hint": "\u039f\u03b9 \u03b5\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2 \u03ba\u03b1\u03b9 \u03b7 \u03c3\u03c5\u03bd\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7 \u03ba\u03b1\u03bb\u03cd\u03c0\u03c4\u03bf\u03bd\u03c4\u03b1\u03b9 \u03b1\u03c0\u03cc \u03c4\u03b7\u03bd \u03b1\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7 \u03ad\u03ba\u03c0\u03c4\u03c9\u03c3\u03b7 5%\u00b7 \u03ba\u03b1\u03c4\u03b1\u03c7\u03c9\u03c1\u03ae\u03c3\u03c4\u03b5 \u03bc\u03cc\u03bd\u03bf \u03ac\u03bb\u03bb\u03b1 \u03c0\u03bf\u03c3\u03ac \u03c0\u03bf\u03c5 \u03c0\u03c1\u03bf\u03b2\u03bb\u03ad\u03c0\u03b5\u03b9 \u03bf \u03bd\u03cc\u03bc\u03bf\u03c2.",
    "summary.average_monthly_tax": "\u039c\u03ad\u03c3\u03bf\u03c2 \u03c6\u03cc\u03c1\u03bf\u03c2 \u03b1\u03bd\u03ac \u03bc\u03ae\u03bd\u03b1",
    "summary.balance_due": "\u039a\u03b1\u03b8\u03b1\u03c1\u03cc\u03c2 \u03c6\u03cc\u03c1\u03bf\u03c2 \u03c0\u03c1\u03bf\u03c2 \u03c0\u03bb\u03b7\u03c1\u03c9\u03bc\u03ae",
    "summary.deductions_applied": "\u0395\u03c6\u03b1\u03c1\u03bc\u03bf\u03c3\u03bc\u03ad\u03bd\u03b5\u03c2 \u03b5\u03ba\u03c0\u03c4\u03ce\u03c3\u03b5\u03b9\u03c2",
@@ -113,12 +113,12 @@ export const ENGINE_DATA = Object.freeze({
    "forms.obligations.luxury_allowance.threshold.statement": "AADE assessment statement",
    "forms.obligations.luxury_allowance.threshold.statement_note": "Refer to the official tax statement for the payable amount each year.",
    "forms.obligations.luxury_hint": "Manual input for assets subject to luxury tax.",
-   "forms.rental.deductible_expenses": "Deductible rental expenses",
-   "forms.rental.deductible_expenses_allowance.description": "Document your eligible maintenance, insurance, and service expenses for deduction.",
+   "forms.rental.deductible_expenses": "Other deductible rental amounts",
+   "forms.rental.deductible_expenses_allowance.description": "5% of gross rent is deducted automatically for repairs and maintenance (Article 39 \u039a\u03a6\u0395).",
    "forms.rental.deductible_expenses_allowance.label": "Rental expense allowance",
-   "forms.rental.deductible_expenses_allowance.threshold.documented": "Documented expenses with official receipts",
-   "forms.rental.deductible_expenses_allowance.threshold.documented_note": "Retain invoices for repairs, insurance premiums, and common charges to justify deductions.",
-   "forms.rental.deductible_expenses_hint": "Maintenance, insurance, and other allowable costs backed by receipts\u2014retain documentation for audits.",
+   "forms.rental.deductible_expenses_allowance.threshold.documented": "Other amounts allowed by law",
+   "forms.rental.deductible_expenses_allowance.threshold.documented_note": "Keep supporting documents for any amount you enter.",
+   "forms.rental.deductible_expenses_hint": "Repairs and maintenance are covered by the automatic 5% deduction; enter only other amounts the law allows.",
    "summary.average_monthly_tax": "Average tax per month",
    "summary.balance_due": "Net tax due",
    "summary.deductions_applied": "Deductions applied",
@@ -352,7 +352,8 @@ export const ENGINE_DATA = Object.freeze({
       "rate": 0.45,
       "upper": null
      }
-    ]
+    ],
+    "standard_deduction_rate": 0.05
    },
    "rules": {
     "age_reference_year": 2024,
@@ -607,7 +608,8 @@ export const ENGINE_DATA = Object.freeze({
       "rate": 0.45,
       "upper": null
      }
-    ]
+    ],
+    "standard_deduction_rate": 0.05
    },
    "rules": {
     "age_reference_year": 2026,
@@ -1534,7 +1536,8 @@ export const ENGINE_DATA = Object.freeze({
       "rate": 0.45,
       "upper": null
      }
-    ]
+    ],
+    "standard_deduction_rate": 0.05
    },
    "rules": {
     "age_reference_year": 2026,
